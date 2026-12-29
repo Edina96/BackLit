@@ -1,0 +1,27 @@
+.app .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app .back-btn { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--field); color: var(--ink); transition: background .15s, border-color .15s, color .15s; }
+.app .back-btn:hover { background: var(--act); border-color: var(--act); color: #fff; }
+.app .path { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; font-size: 14px; }
+.app .path button { padding: 5px 10px; border: 0; border-radius: 8px; background: none; color: var(--mute); font-weight: 600; }
+.app .path button:hover, .app .path button[aria-expanded="true"] { background: var(--field); color: var(--ink); }
+.app .path span { color: var(--strong); }
+.app .path strong { overflow: hidden; text-overflow: ellipsis; padding: 0 6px; font-weight: 800; }
+.app .ratios { align-items: center; }
+.app .size-readout { margin-left: 6px; padding: 0 10px; border-left: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.app .size-readout small { color: var(--mute); }
+
+/* four preview tools in one group, Share on its own */
+.app .top-actions { align-items: center; gap: 12px; }
+.app .tool-group { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.app .tool-group button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 32px; padding: 0 10px; font-size: 12.5px; font-weight: 600; border: 0; border-radius: 99px; background: none; color: var(--soft); }
+.app .tool-group button:hover:not(:disabled) { background: var(--field); color: var(--ink); }
+.app .tool-group button:disabled { opacity: .35; cursor: default; }
+.app .top-actions .share-btn, .app .top-actions .share-btn:hover { border-radius: 99px; padding: 0 20px; background: var(--act); border-color: var(--act); color: #fff; }
+.app .top-actions .share-btn:hover { background: var(--hover); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* phones: names go under the icons to save width */
+@media (max-width: 620px) {
+  .app .top-actions { gap: 6px; }
+  .app .path strong { display: none; }
+  .app .tool-group button { flex-direction: column; gap: 0; height: 40px; padding: 0 6px; font-size: 10px; }
+}

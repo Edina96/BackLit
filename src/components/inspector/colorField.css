@@ -1,0 +1,21 @@
+.cp { margin-top: 12px; }
+.cp-swatches { display: grid; gap: 10px; }
+.cp-swatch { display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; }
+.cp-color { display: block; width: 100%; height: 40px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .35); transition: transform .15s; }
+.cp-swatch:hover .cp-color { transform: translateY(-2px); }
+.cp-swatch[aria-expanded="true"] .cp-color { outline: 2px solid var(--act); outline-offset: 2px; }
+.cp-label { font-size: 11px; font-weight: 600; color: var(--mute); }
+.cp-panel { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--field); }
+.cp-area { position: relative; height: 140px; border-radius: 10px; cursor: crosshair; touch-action: none; background-image: linear-gradient(transparent, #000), linear-gradient(90deg, #fff, transparent); }
+.cp-dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); pointer-events: none; }
+.app .cp-hue { margin: 12px 0; height: 16px; }
+.app .cp-hue::-webkit-slider-runnable-track { height: 12px; border-radius: 9px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.app .cp-hue::-moz-range-track { height: 12px; border-radius: 9px; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.app .cp-hue::-moz-range-progress { background: none; }
+.app .cp-hue::-webkit-slider-thumb { margin-top: -2px; border-color: #fff; background: transparent; }
+.cp-row { display: flex; align-items: center; gap: 8px; }
+.cp-preview { width: 32px; height: 32px; flex-shrink: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .35); }
+.cp-hex { flex: 1; min-width: 0; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-family: ui-monospace, Menlo, monospace; }
+.cp-drop { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 600; }
+.cp-drop { position: relative; display: grid; place-items: center; width: 34px; padding: 0; flex-shrink: 0; cursor: pointer; }
+.cp-drop input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
