@@ -13,12 +13,12 @@ import type { InspectorTab, StudioAssets, StudioOptions, StyleName } from '@/lib
 // Register the added scenes, so they work even if lib/constants doesn't list them.
 // Entries already in lib/constants take priority.
 Object.assign(DEF, {
+  ...DEF,
   LiquidMetal: ['#08090c', '#3b4252', '#9aa5b8', '#f4f7fb'],
   GlitchArt: ['#09070f', '#ff2a6d', '#05d9e8', '#d1f7ff'],
   SparkleWave: ['#04050a', '#dc2626', '#f59e0b', '#fef08a'],
   SpectrumRibbon: ['#000000', '#06b6d4', '#facc15', '#ec4899'],
   AzureFlow: ['#000000', '#1c4fd8', '#5aa9ff', '#eaf6ff'],
-  ...DEF,
 });
 Object.assign(LABELS, {
   LiquidMetal: 'Liquid Metal',
