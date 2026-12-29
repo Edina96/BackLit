@@ -33,6 +33,7 @@ jobs:
       - name: Build static export
         run: npm run build
         env:
+          GITHUB_PAGES: "true"
           # For a project repo (<user>.github.io/<repo>), set "/<repo-name>".
           # Leave empty for <user>.github.io.
           NEXT_PUBLIC_BASE_PATH: "/BackLit"
