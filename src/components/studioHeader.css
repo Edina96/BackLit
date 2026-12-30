@@ -19,9 +19,33 @@
 .app .top-actions .share-btn, .app .top-actions .share-btn:hover { border-radius: 99px; padding: 0 20px; background: var(--act); border-color: var(--act); color: #fff; }
 .app .top-actions .share-btn:hover { background: var(--hover); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* phones: names go under the icons to save width */
-@media (max-width: 620px) {
-  .app .top-actions { gap: 6px; }
-  .app .path strong { display: none; }
-  .app .tool-group button { flex-direction: column; gap: 0; height: 40px; padding: 0 6px; font-size: 10px; }
+
+/* narrow windows, tablets and phones */
+@media (max-width: 860px) {
+  .app header { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .app .brand { flex: 1 1 auto; }
+  /* the page itself doesn't scroll: header and preview stay put, only the controls scroll */
+  .app { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  .app .workspace { display: flex; flex-direction: column; min-height: 0; }
+  .app .stage-col { order: 1; flex: none; background: var(--stage); border-bottom: 1px solid var(--line); }
+  .app .dock { order: 2; flex: none; }
+  .app .insp-slot { order: 3; flex: 1; min-height: 0; }
+  .app aside { min-height: 0; border-top: 0; }
+  .app .panels { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  /* just tall enough for the preview, so there is little empty space around it */
+  .app .stage-wrap { height: clamp(220px, 58vw + 34px, 40vh); height: clamp(220px, 58vw + 34px, 40svh); min-height: 0; padding: 44px 14px 8px; }
+  .app .ratios { top: 8px; right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .app .top-actions { width: 100%; justify-content: flex-end; gap: 8px; }
+}
+/* very narrow phones */
+@media (max-width: 359px) {
+  .app .size-readout { display: none; }
+  .app .tool-group button { padding: 0 7px; }
+}
+/* phones held sideways: too short to pin everything, so let the page scroll */
+@media (max-width: 960px) and (max-height: 480px) {
+  .app { height: auto; overflow: visible; }
+  .app .panels { overflow: visible; }
 }
