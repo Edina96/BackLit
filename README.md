@@ -1,3 +1,5 @@
+<img width="2400" height="1500" alt="backlit-mockup-v3" src="https://github.com/user-attachments/assets/e197c294-a495-450a-b819-c2d1b1e7d9f0" />
+
 # BackLit
 
 Interactive background and animated scene studio with a full-screen live canvas, category and search filtering, and HiDPI-aware WebGL fragment rendering.
