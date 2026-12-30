@@ -66,6 +66,12 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
   useEffect(() => {
     if (!stage) return;
     stage.style.position = 'relative';
+    // Only one picture at a time: some browsers leave patches of the canvas showing through the frame
+    const canvas = stage.querySelector('canvas');
+    if (canvas) canvas.style.visibility = 'hidden';
+    return () => {
+      if (canvas) canvas.style.visibility = '';
+    };
   }, [stage]);
 
   // Shuffle, Pause and Reset (top bar) return to the studio preview; Reset also restores the code
@@ -178,7 +184,7 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
             title="Code preview"
             sandbox="allow-scripts"
             srcDoc={preview.doc}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, transform: 'translateZ(0)' }}
           />,
           stage,
         )}

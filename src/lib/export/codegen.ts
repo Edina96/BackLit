@@ -43,7 +43,7 @@ function shade(ctx, w, h, t, colors, density, main, lib = '') {
     g.linkProgram(program);
     programs.set(main + lib, program);
   }
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = 1; // the canvas below is already sized in screen pixels
   const pw = Math.max(1, Math.round(w * dpr));
   const ph = Math.max(1, Math.round(h * dpr));
   if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
@@ -128,8 +128,9 @@ export function generateCode(options: StudioOptions, assets: StudioAssets): stri
   const onMove = (e) => { CONFIG.ptr = [e.clientX / innerWidth, e.clientY / innerHeight]; };
   addEventListener('pointermove', onMove);
   const loop = (now = 0) => {
-    canvas.width = canvas.clientWidth;
-    canvas.height = canvas.clientHeight;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
     let t = (now / (CONFIG.loopSeconds * 1000)) % 1;
     if (CONFIG.still) t = CONFIG.at;
     else if (CONFIG.mode === 'reverse') t = (CONFIG.at + 1 - t) % 1;

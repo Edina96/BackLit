@@ -79,6 +79,9 @@ export function HomePage({ onOpenStyle }: Props) {
             <img src={`${basePath}/favicon.svg`} alt="" width={32} height={32} />
             <span>BackLit</span>
             </div>
+            <a className="gh-corner" href="https://github.com/Edina96/BackLit" target="_blank" rel="noreferrer">
+            <span className="gh-star" aria-hidden="true">★</span> Star on GitHub
+            </a>
             <h1 className="title">
             Scenes that breathe.
             </h1>

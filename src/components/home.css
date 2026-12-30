@@ -28,3 +28,17 @@
 .gallery-head { grid-column: 1 / -1; margin-bottom: 10px; color: #fff; text-shadow: 0 2px 16px rgba(0, 0, 0, .75); }
 .gallery-head h2 { font-size: clamp(26px, 3.5vw, 36px); line-height: 1.15; letter-spacing: -.02em; }
 .gallery-head p { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .8); }
+
+.home .hero .cta:hover, .home .hero .cta:focus-visible { opacity: 1; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--act) 55%, transparent); }
+  50% { transform: scale(1.03); box-shadow: 0 0 28px 8px color-mix(in srgb, var(--act) 40%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .hero .cta:hover, .home .hero .cta:focus-visible { animation: none; opacity: .9; }
+}
+.gh-corner { position: absolute; top: calc(20px + env(safe-area-inset-top, 0px)); right: clamp(20px, 5vw, 72px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 99px; background: rgba(8, 10, 18, .45); backdrop-filter: blur(12px); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; text-shadow: none; }
+.gh-corner:hover, .gh-corner:focus-visible { background: rgba(8, 10, 18, .8); border-color: #ffc83d; color: #fff; }
+.gh-star { display: inline-block; color: #ffc83d; font-size: 16px; line-height: 1; transition: transform .5s ease; }
+.gh-corner:hover .gh-star, .gh-corner:focus-visible .gh-star { transform: rotate(144deg) scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .gh-star { transition: none; } }
