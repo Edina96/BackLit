@@ -11,25 +11,6 @@ import './studioTheme.css';
 import { readShared, shareUrl } from './share';
 import type { InspectorTab, StudioAssets, StudioOptions, StyleName } from '@/lib/types';
 
-// Register the added scenes, so they work even if lib/constants doesn't list them.
-// Entries already in lib/constants take priority.
-Object.assign(DEF, {
-  ...DEF,
-  LiquidMetal: ['#08090c', '#3b4252', '#9aa5b8', '#f4f7fb'],
-  GlitchArt: ['#09070f', '#ff2a6d', '#05d9e8', '#d1f7ff'],
-  SparkleWave: ['#04050a', '#dc2626', '#f59e0b', '#fef08a'],
-  SpectrumRibbon: ['#000000', '#06b6d4', '#facc15', '#ec4899'],
-  AzureFlow: ['#000000', '#1c4fd8', '#5aa9ff', '#eaf6ff'],
-});
-Object.assign(LABELS, {
-  LiquidMetal: 'Liquid Metal',
-  GlitchArt: 'Glitch Art',
-  SparkleWave: 'Sparkle Wave',
-  SpectrumRibbon: 'Spectrum Ribbon',
-  AzureFlow: 'Azure Flow',
-  ...LABELS,
-});
-
 const freshOptions = (style?: StyleName): StudioOptions => {
   const base = createDefaultOptions(false);
   return style ? { ...base, style, colors: [...DEF[style]] as StudioOptions['colors'] } : base;
@@ -89,7 +70,9 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
   const [activeTab, setActiveTab] = useState<InspectorTab>('style');
   const [error, setError] = useState<string | null>(null);
 
-  const tRef = useCanvasLoop({ canvasRef, options, assets, playing: !options.still, onError: setError });
+  const ptrRef = useRef<[number, number] | null>(null);
+
+  const tRef = useCanvasLoop({ canvasRef, options, assets, playing: !options.still, onError: setError, ptrRef });
 
   // Freezing keeps the frame that is on screen; unfreezing carries on from it
   const changeOptions = (patch: Partial<StudioOptions>) => {
@@ -293,12 +276,9 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
                 aria-label="Background preview"
                 onPointerMove={(e) => {
                   const b = e.currentTarget.getBoundingClientRect();
-                  setOptions((p) => ({
-                    ...p,
-                    ptr: [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height],
-                  }));
+                  ptrRef.current = [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height];
                 }}
-                onPointerLeave={() => setOptions((p) => ({ ...p, ptr: null }))}
+                onPointerLeave={() => (ptrRef.current = null)}
               />
             </div>
             <div className="ratios" aria-label="Canvas shape">

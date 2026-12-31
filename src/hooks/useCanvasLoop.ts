@@ -10,6 +10,8 @@ interface UseCanvasLoopParams {
   assets: StudioAssets;
   playing: boolean;
   onError?: (message: string) => void;
+  // pointer position lives in a ref, so moving the mouse doesn't re-render the studio
+  ptrRef?: React.RefObject<[number, number] | null>;
 }
 
 export function useCanvasLoop({
@@ -18,6 +20,7 @@ export function useCanvasLoop({
   assets,
   playing,
   onError,
+  ptrRef,
 }: UseCanvasLoopParams) {
   const optsRef = useRef(options);
   const assetsRef = useRef(assets);
@@ -46,7 +49,8 @@ export function useCanvasLoop({
 
       if (canvas && ctx) {
         try {
-          paint(ctx, canvas.width, canvas.height, tRef.current, opts, assetsRef.current);
+          const frame = ptrRef ? { ...opts, ptr: ptrRef.current } : opts;
+          paint(ctx, canvas.width, canvas.height, tRef.current, frame, assetsRef.current);
         } catch (err) {
           onError?.(err instanceof Error ? err.message : 'Render error');
         }
@@ -57,7 +61,7 @@ export function useCanvasLoop({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [canvasRef, onError]);
+  }, [canvasRef, onError, ptrRef]);
 
   return tRef;
 }

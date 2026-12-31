@@ -56,6 +56,8 @@ export const PAL: Record<string, [string, string, string, string]> = {
   'Champagne gold': ['#19130b', '#8a6a2f', '#cfae6a', '#fff1cf'],
   Monochrome: ['#0b0b0d', '#4a4a52', '#9a9aa4', '#f4f4f6'],
   Blush: ['#f7e9e6', '#d98c96', '#b85c74', '#5e2a3b'],
+  Caramel: ['#782505', '#8b3b18', '#b57a36', '#fae689'],
+  Courtyard: ['#a83c32', '#d8bfa3', '#4a7062', '#b4945c'],
 };
 
 export const SIZE_PRESETS = [
@@ -112,3 +114,18 @@ export function createDefaultOptions(reducedMotion = false): StudioOptions {
     text: { ...DEFAULT_TEXT },
   };
 }
+
+Object.assign(DEF, {
+  LiquidMetal: ['#08090c', '#3b4252', '#9aa5b8', '#f4f7fb'],
+  GlitchArt: ['#09070f', '#ff2a6d', '#05d9e8', '#d1f7ff'],
+  SparkleWave: ['#04050a', '#dc2626', '#f59e0b', '#fef08a'],
+  SpectrumRibbon: ['#000000', '#06b6d4', '#facc15', '#ec4899'],
+  AzureFlow: ['#000000', '#1c4fd8', '#5aa9ff', '#eaf6ff'],
+});
+Object.assign(LABELS, {
+  LiquidMetal: 'Liquid Metal',
+  GlitchArt: 'Glitch Art',
+  SparkleWave: 'Sparkle Wave',
+  SpectrumRibbon: 'Spectrum Ribbon',
+  AzureFlow: 'Azure Flow',
+});
