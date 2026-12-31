@@ -88,6 +88,12 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // Changing a control in another tab wins: close the running code and rebuild it from the settings
+  useEffect(() => {
+    setPreview(null);
+    setEdited(false);
+  }, [options, assets]);
+
   // Keep hand edits: only regenerate while the code is untouched
   useEffect(() => {
     if (!edited) setCode(generateCode(options, assets));
