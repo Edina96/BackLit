@@ -9,6 +9,7 @@ import './Studio.css';
 import './studioHeader.css';
 import './studioTheme.css';
 import { readShared, shareUrl } from './share';
+import PagePreview from './PagePreview';
 import type { InspectorTab, StudioAssets, StudioOptions, StyleName } from '@/lib/types';
 
 const freshOptions = (style?: StyleName): StudioOptions => {
@@ -280,6 +281,7 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
                 }}
                 onPointerLeave={() => (ptrRef.current = null)}
               />
+              <PagePreview />
             </div>
             <div className="ratios" aria-label="Canvas shape">
               {['1920x1080', '1080x1080', '1080x1920', '1584x396'].map((s, i) => (

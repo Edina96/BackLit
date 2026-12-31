@@ -1,0 +1,12 @@
+.app .stage-frame { position: relative; }
+/* sizes follow the preview box, so it works for every shape */
+.mock { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: min(4cqw, 6cqh); container-type: size; pointer-events: none; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+.mock-nav { display: flex; justify-content: space-between; gap: 8px; font-size: max(8px, min(2.2cqw, 4cqh)); white-space: nowrap; overflow: hidden; }
+.mock-hero { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: min(2cqw, 3cqh); text-align: center; }
+.mock-title { font-size: min(7cqw, 13cqh); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.mock-text { font-size: max(8px, min(2.6cqw, 5cqh)); opacity: .9; }
+.mock-buttons { display: flex; gap: 8px; font-size: max(8px, min(2.2cqw, 4.5cqh)); font-weight: 700; white-space: nowrap; }
+.mock-buttons span { padding: .7em 1.4em; border: 1px solid rgba(255, 255, 255, .6); border-radius: 99px; }
+.mock-buttons span:first-child { background: #fff; border-color: #fff; color: #0c0d11; text-shadow: none; }
+.app .mock-toggle { position: absolute; right: 8px; bottom: 8px; z-index: 3; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 99px; background: rgba(8, 10, 18, .7); color: #fff; font-size: 11px; font-weight: 600; }
+.app .mock-toggle[aria-pressed="true"] { background: #fff; color: #0c0d11; }
