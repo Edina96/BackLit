@@ -1,0 +1,62 @@
+/* Studio only: same dark, glassy look as the home page */
+.app {
+  color-scheme: dark;
+  --surface: #10121c; --field: rgba(255, 255, 255, .07); --stage: transparent;
+  --ink: #f4f8fb; --soft: #d5d9e4; --mute: #9aa1b3;
+  --line: rgba(255, 255, 255, .12); --strong: rgba(255, 255, 255, .28);
+  --act: #6c78ff; --hover: #8690ff; --tint: rgba(108, 120, 255, .18);
+  --lift: 0 30px 80px -24px #000;
+  color: var(--ink);
+  background: #0a0b11;
+}
+.app header { background: transparent; border-bottom: 0; }
+.app .dock, .app aside { background: rgba(8, 10, 18, .62); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); overflow: hidden; }
+.app aside { margin: 0 14px 14px 0; }
+.app .dock { margin: 0 0 14px 14px; }
+.app .stage-col, .app .stage-wrap { background: transparent; }
+.app .stage-frame { border-radius: 18px; outline-color: var(--line); }
+
+/* pill buttons with a white selected state, like the home page categories */
+.app .btn, .app .back-btn, .app .tool-group, .app .ratios { border-color: var(--strong); background: rgba(8, 10, 18, .55); }
+.app .btn { border-radius: 99px; }
+.app .btn:hover:not(:disabled) { border-color: #fff; }
+.app .btn-primary, .app .btn-primary:hover:not(:disabled), .app .top-actions .share-btn { background: var(--act); border-color: var(--act); color: #fff; }
+.app .ratios [aria-pressed="true"] { background: #fff; color: #0c0d11; }
+.app .tabs, .app .tabs button { border-radius: 99px; }
+.app .tabs [aria-selected="true"] { background: #fff; color: #0c0d11; }
+/* with the sliding highlight, the highlight itself turns white */
+.app .tabs[role="tablist"]::before { background: #fff; border-radius: 99px; }
+.app .tabs[role="tablist"] [aria-selected="true"] { background: transparent; }
+.app .tabs[role="tablist"]:not(:has(button)) { background: var(--field); }
+.app select, .app textarea, .app input[type="number"], .app #find { border-radius: 12px; }
+.app option { background: #10121c; color: #f4f8fb; }
+
+@media (max-width: 860px) {
+  .app .stage-col { border-bottom: 0; }
+  .app aside { margin: 0 8px 8px; }
+  .app .dock { margin: 0 8px 8px; }
+}
+
+/* size buttons: a highlight that slides to the selected shape */
+.app .ratios button { position: relative; z-index: 1; width: 46px; padding-left: 0; padding-right: 0; transition: color .3s; }
+.app .ratios [aria-pressed="true"] { background: transparent; color: #0c0d11; }
+.app .ratios::before {
+  content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: 46px;
+  border-radius: 99px; background: #fff; opacity: 0;
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1), opacity .2s;
+}
+/* hidden for a custom size, when no shape button is selected */
+.app .ratios:has([aria-pressed="true"])::before { opacity: 1; }
+.app .ratios:has(button:nth-of-type(2)[aria-pressed="true"])::before { transform: translateX(48px); }
+.app .ratios:has(button:nth-of-type(3)[aria-pressed="true"])::before { transform: translateX(96px); }
+.app .ratios:has(button:nth-of-type(4)[aria-pressed="true"])::before { transform: translateX(144px); }
+@media (prefers-reduced-motion: reduce) { .app .ratios::before { transition: none; } }
+
+/* the chosen scene plays softly behind the studio, like the home page */
+.app { position: relative; z-index: 0; background: #05060c; }
+.app .ambient-shade { background: rgba(5, 6, 12, .62); }
+.app .dock, .app aside { background: rgba(8, 10, 18, .55); }
+
+/* a visible press: the button flashes and dips, then fades back */
+.app .tool-group button, .app .back-btn, .app .btn { transition: background .45s, color .45s, border-color .45s, transform .2s; -webkit-tap-highlight-color: transparent; }
+.app .tool-group button:active:not(:disabled), .app .back-btn:active, .app .btn:active:not(:disabled) { transition-duration: 0s; background: var(--act); border-color: var(--act); color: #fff; transform: scale(.92); }

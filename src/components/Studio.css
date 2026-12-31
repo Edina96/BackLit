@@ -290,3 +290,24 @@ input[type=file]::file-selector-button { margin-right: 10px; padding: 6px 11px; 
 .app .crumbs button { border: 0; background: none; padding: 4px 0; font-weight: 600; color: var(--soft); }
 .app .crumbs button:hover { color: var(--act); text-decoration: underline; }
 .app .crumbs strong { color: var(--ink); }
+
+/* one highlight that slides to the selected tab */
+.app .tabs[role="tablist"] { position: relative; }
+.app .tabs[role="tablist"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1);
+}
+.app .tabs[role="tablist"]:has(button:nth-child(2)[aria-selected="true"])::before { transform: translateX(calc(100% + 2px)); }
+.app .tabs[role="tablist"]:has(button:nth-child(3)[aria-selected="true"])::before { transform: translateX(calc(200% + 4px)); }
+.app .tabs[role="tablist"]:has(button:nth-child(4)[aria-selected="true"])::before { transform: translateX(calc(300% + 6px)); }
+.app .tabs[role="tablist"] button { position: relative; z-index: 1; }
+.app .tabs[role="tablist"] [aria-selected="true"] { background: transparent; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .app .tabs[role="tablist"]::before { transition: none; } }

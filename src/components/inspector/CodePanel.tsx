@@ -53,6 +53,7 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
   const [status, setStatus] = useState('');
 
   const [edited, setEdited] = useState(false);
+  const [target, setTarget] = useState<'html' | 'react'>('html');
   const [preview, setPreview] = useState<{ doc: string; run: number } | null>(null);
 
   // A different style means new code, so drop edits and close the running preview
@@ -97,10 +98,10 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
     setStatus('');
   };
 
-  const copy = async (text: string) => {
+  const copy = async (text: string, label = 'Copied.') => {
     try {
       await navigator.clipboard.writeText(text);
-      setStatus('Copied.');
+      setStatus(label);
     } catch {
       setStatus('Copy failed. Select and copy manually.');
     }
@@ -131,40 +132,38 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
     setStatus(msg);
   };
 
+  const isHtml = target === 'html';
+  const snippet = isHtml ? HTML_EMBED : REACT_USAGE;
+  const file = isHtml ? 'backlit-bg.js' : 'Background.jsx';
+
   return (
     <>
-      <p className="note" style={{ marginTop: 0 }}>
-        Edit the code, then run it to see your changes live.
-      </p>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gap: 8,
-          marginTop: 6,
-          marginBottom: 8,
-        }}
-      >
+      <div>
+        <p className="note" style={{ margin: '2px 0 0' }}>
+          Edit the code, then run it to see your changes live.
+        </p>
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 8, marginBottom: 8 }}>
         <button
           className="btn btn-primary"
           type="button"
           onClick={runCode}
-          aria-label="Run code"
-          title="Run code"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            width: 32,
-            height: 32,
-            padding: 0,
+            gap: 6,
+            padding: '7px 14px',
+            lineHeight: 1,
           }}
         >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M4.2 3.1a.75.75 0 0 1 1.16-.63l7.2 4.9a.75.75 0 0 1 0 1.26l-7.2 4.9A.75.75 0 0 1 4.2 12.9V3.1Z" />
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4.5 3.2a.75.75 0 0 1 1.15-.64l6.8 4.8a.75.75 0 0 1 0 1.28l-6.8 4.8A.75.75 0 0 1 4.5 12.8V3.2Z" />
           </svg>
+          <span>Run</span>
         </button>
       </div>
+
       <textarea
         id="code"
         spellCheck={false}
@@ -176,6 +175,64 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
           setEdited(true);
         }}
       />
+
+      <div
+        style={{
+          margin: '20px 0 10px',
+          paddingTop: 16,
+          borderTop: '1px solid var(--line)',
+        }}
+      >
+        <strong style={{ display: 'block', marginBottom: 10 }}>Use it on your site</strong>
+
+        <div
+          className="tabs"
+          role="group"
+          aria-label="Type of website"
+          style={{ margin: '0 0 10px', gridTemplateColumns: '1fr 1fr' }}
+        >
+          {(['html', 'react'] as const).map((value) => (
+            <button key={value} type="button" aria-selected={target === value} onClick={() => setTarget(value)}>
+              {value === 'html' ? 'HTML' : 'React'}
+            </button>
+          ))}
+        </div>
+
+        <pre
+          style={{
+            margin: 0,
+            padding: 14,
+            border: '1px solid var(--line)',
+            borderRadius: 14,
+            background: 'var(--field)',
+            font: '11.5px/1.7 ui-monospace, Menlo, monospace',
+            whiteSpace: 'pre-wrap',
+            overflowWrap: 'anywhere',
+          }}
+        >
+          {snippet}
+        </pre>
+
+        <p className="note" style={{ margin: '10px 0' }}>
+          Download <strong>{file}</strong> and place it next to your page, then paste the snippet above.
+        </p>
+
+        <div className="row" style={{ gap: 8 }}>
+          <button className="btn btn-primary" type="button" onClick={isHtml ? downloadJs : downloadJsx}>
+            Download {file}
+          </button>
+          <button className="btn" type="button" onClick={() => copy(snippet, 'Snippet copied.')}>
+            Copy snippet
+          </button>
+        </div>
+      </div>
+
+      {status && (
+        <div className="status-box" role="status">
+          {status}
+        </div>
+      )}
+
       {preview &&
         stage &&
         createPortal(
@@ -188,38 +245,6 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
           />,
           stage,
         )}
-      {status && (
-        <div className="status-box" role="status">
-          {status}
-        </div>
-      )}
-      <h2 className="group-title" style={{ marginTop: 20 }}>
-        Use it on your site
-      </h2>
-      <button
-        className="btn"
-        type="button"
-        style={{ width: '100%', marginBottom: 8 }}
-        onClick={() => copy(injectAssets(code, options, assets))}
-      >
-        Copy code
-      </button>
-      <div className="row">
-        <button className="btn" type="button" onClick={downloadJs}>
-          Download .js
-        </button>
-        <button className="btn" type="button" onClick={() => copy(HTML_EMBED)}>
-          Copy HTML embed
-        </button>
-      </div>
-      <div className="row" style={{ marginTop: 8 }}>
-        <button className="btn" type="button" onClick={downloadJsx}>
-          Download .jsx
-        </button>
-        <button className="btn" type="button" onClick={() => copy(REACT_USAGE)}>
-          Copy React usage
-        </button>
-      </div>
     </>
   );
 }

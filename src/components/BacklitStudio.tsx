@@ -7,6 +7,7 @@ import { useCanvasLoop } from '@/hooks/useCanvasLoop';
 import { paint } from '@/lib/engine/paint';
 import './Studio.css';
 import './studioHeader.css';
+import './studioTheme.css';
 import { readShared, shareUrl } from './share';
 import type { InspectorTab, StudioAssets, StudioOptions, StyleName } from '@/lib/types';
 
