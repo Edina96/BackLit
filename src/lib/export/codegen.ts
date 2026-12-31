@@ -1,5 +1,5 @@
-import { STYLES } from '@/lib/engine/styles';
 import { OVERLAY_SOURCE } from './overlaySource';
+import { SCENE_SOURCE } from './sceneSource';
 import type { StudioAssets, StudioOptions } from '@/lib/types';
 
 export const HTML_EMBED =
@@ -68,11 +68,9 @@ export function generateCode(options: StudioOptions, assets: StudioAssets): stri
   const hasText = torchy || Boolean(options.text.value.trim());
   const hasLogo = Boolean(assets.logoImg);
   const hasFx = Boolean(options.vignette || options.grain);
-  // Build tools rename imports (e.g. __TURBOPACK__...["shade"]); point those calls back at plain `shade`
-  let scene = STYLES[st]
-    .toString()
-    .replace(/\(\s*0\s*,\s*[\w$]+(?:\.shade|\[\s*["']shade["']\s*\])\s*\)/g, 'shade')
-    .replace(/__TURBOPACK__[\w$]+(?:\.shade|\[\s*["']shade["']\s*\])/g, 'shade');
+  // Use the scene's original source: the app's build renames helpers like `shade`, which would break exports
+  let scene = SCENE_SOURCE[st];
+  if (!scene) throw new Error(`Run "node scripts/generate-scenes.mjs" to add ${st} to the exports`);
   // Arrow functions need a key inside the object; method shorthand already has its name
   if (!new RegExp(`^${st}\\s*\\(`).test(scene)) scene = `${st}: ${scene}`;
 
