@@ -40,7 +40,7 @@ export default function ExportPanel({
   const cancelled = useRef(false);
 
   // the exporters report progress every step; throwing there stops them
-  const report = (pct: number, text: string) => {
+  const report = (pct: number | null, text: string) => {
     if (cancelled.current) throw new Error('cancelled');
     setProgress(pct);
     setMessage(text);
