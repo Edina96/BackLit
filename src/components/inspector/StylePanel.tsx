@@ -14,6 +14,8 @@ const rangeBg = (value: number, min: number, max: number) =>
 
 export default function StylePanel({ options, onChange }: StylePanelProps) {
   const names = ['BG', '01', '02', '03'];
+  const same = (a?: readonly string[]) => a?.join().toLowerCase() === options.colors.join().toLowerCase();
+  const palette = same(DEF[options.style]) ? '' : (Object.keys(PAL).find((k) => same(PAL[k])) ?? 'custom');
 
   return (
     <>
@@ -24,13 +26,14 @@ export default function StylePanel({ options, onChange }: StylePanelProps) {
           <select
             id="pal"
             style={{ marginTop: 6 }}
-            defaultValue=""
+            value={palette}
             onChange={(e) => {
               const next = PAL[e.target.value] ?? DEF[options.style];
               onChange({ colors: [...next] as [string, string, string, string] });
             }}
           >
             <option value="">Style default</option>
+            {palette === 'custom' && <option value="custom" disabled>Custom</option>}
             {Object.keys(PAL).map((k) => (
               <option key={k} value={k}>
                 {k}
