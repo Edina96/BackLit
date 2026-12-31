@@ -109,6 +109,79 @@ export function drawText(
      x.restore();
  }
 
+export interface TextBounds {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
+    width: number;
+    height: number;
+}
+
+export function getTextBounds(
+  x: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  T: TextConfig,
+): TextBounds | null {
+  if (!T.value.trim()) return null;
+  const L = T.value.split('\n');
+  let z = (Math.min(w, h) * T.size) / 100;
+  const sx = x as SpacingCtx;
+  x.save();
+  
+  const can = 'letterSpacing' in sx;
+  const ls = +T.ls || 0;
+  const ws = +T.ws || 0;
+  const Segmenter = (
+                     globalThis as {
+                         Intl?: { Segmenter?: new () => { segment(s: string): Iterable<{ segment: string }> } };
+                     }
+                     ).Intl?.Segmenter;
+  const chars = (l: string) =>
+  Segmenter ? Array.from(new Segmenter().segment(l), (g) => g.segment) : Array.from(l);
+  const parts = (l: string) =>
+  !can && ls ? chars(l) : ws ? l.match(/[^ ]* |[^ ]+/g) || [''] : [l];
+  const gap = (p: string) => (z * ((p.endsWith(' ') ? ws : 0) + (can ? 0 : ls))) / 100;
+  const f = () => {
+      x.font = `700 ${z}px ${T.font}`;
+      if (can) sx.letterSpacing = `${(z * ls) / 100}px`;
+  };
+  const width = (l: string) => {
+      f();
+      return parts(l).reduce((a, p) => a + x.measureText(p).width + gap(p), 0);
+  };
+  
+  let wide = Math.max(...L.map(width));
+  if (wide > w * 0.9) {
+      z *= (w * 0.9) / wide;
+      wide = Math.max(...L.map(width));
+  }
+  
+  const pos = T.align || 'center';
+  const left = pos === 'left' ? w * 0.06 : pos === 'right' ? w * 0.94 - wide : (w - wide) / 2;
+  const lh = (z * (+T.lh || 120)) / 100;
+  const blockH = L.length * lh;
+  const shadowPad = Math.max(0, z * T.blur + z * T.dist);
+  const padY = Math.max(z * 0.65, h * 0.04) + shadowPad;
+  
+  let startY: number;
+  if (T.y <= 0.25) startY = h * T.y;
+  else if (T.y >= 0.75) startY = h * T.y - blockH;
+  else startY = h * T.y - blockH / 2;
+  startY = Math.max(padY, Math.min(h - padY - blockH, startY));
+  
+  x.restore();
+  return {
+      left,
+      top: startY,
+      right: left + wide,
+      bottom: startY + blockH,
+      width: wide,
+      height: blockH,
+  };
+}
+
 export function drawLogo(
   x: CanvasRenderingContext2D,
   w: number,
@@ -118,27 +191,41 @@ export function drawLogo(
   logoState: LogoState,
  ): void {
      if (!logoImg || !logoImg.naturalWidth) return;
-     
      const m = Math.min(w, h);
      const lh = (m * logoState.size) / 100;
      const lw = lh * (logoImg.naturalWidth / logoImg.naturalHeight);
      const pad = m * 0.05;
-     const textH =
-     T && T.value.trim()
-     ? ((T.value.split('\n').length * (m * T.size)) / 100) * ((+T.lh || 120) / 100)
-     : 0;
-     const textY = T ? h * T.y : h * 0.5;
+     const bounds = T ? getTextBounds(x, w, h, T) : null;
+     const gap = Math.max(8, lh * 0.35);
+     
      let cx = w / 2;
      let cy = h / 2;
      
-     if (T && (logoState.pos === 'above' || logoState.pos === 'below')) {
-         if (T.align === 'left') cx = w * 0.06 + lw / 2;
-         else if (T.align === 'right') cx = w * 0.94 - lw / 2;
-     }
-     
-     if (logoState.pos === 'above') cy = Math.max(pad + lh / 2, textY - textH / 2 - lh * 0.65);
-     else if (logoState.pos === 'below') cy = Math.min(h - pad - lh / 2, textY + textH / 2 + lh * 0.65);
-     else if (logoState.pos === 'tl') {
+     if (logoState.pos === 'above') {
+         if (bounds) {
+             cx =
+             T?.align === 'left'
+             ? bounds.left + lw / 2
+             : T?.align === 'right'
+             ? bounds.right - lw / 2
+             : (bounds.left + bounds.right) / 2;
+             cy = bounds.top - gap - lh / 2;
+         } else {
+             cy = pad + lh / 2;
+         }
+     } else if (logoState.pos === 'below') {
+         if (bounds) {
+             cx =
+             T?.align === 'left'
+             ? bounds.left + lw / 2
+             : T?.align === 'right'
+             ? bounds.right - lw / 2
+             : (bounds.left + bounds.right) / 2;
+             cy = bounds.bottom + gap + lh / 2;
+         } else {
+             cy = h - pad - lh / 2;
+         }
+     } else if (logoState.pos === 'tl') {
          cx = pad + lw / 2;
          cy = pad + lh / 2;
      } else if (logoState.pos === 'tr') {
@@ -150,6 +237,29 @@ export function drawLogo(
      } else if (logoState.pos === 'br') {
          cx = w - pad - lw / 2;
          cy = h - pad - lh / 2;
+     }
+     
+     // Keep inside canvas padding
+     cx = Math.max(pad + lw / 2, Math.min(w - pad - lw / 2, cx));
+     cy = Math.max(pad + lh / 2, Math.min(h - pad - lh / 2, cy));
+     
+     // If a fixed placement (tl/tr/bl/br/center) collides with text, nudge vertically if there's room
+     if (bounds && !['above', 'below'].includes(logoState.pos)) {
+         const lLeft = cx - lw / 2;
+         const lRight = cx + lw / 2;
+         const lTop = cy - lh / 2;
+         const lBottom = cy + lh / 2;
+         const overlaps =
+         lRight > bounds.left &&
+         lLeft < bounds.right &&
+         lBottom > bounds.top &&
+         lTop < bounds.bottom;
+         if (overlaps) {
+             const spaceAbove = bounds.top - pad;
+             const spaceBelow = h - pad - bounds.bottom;
+             if (spaceAbove >= lh + gap) cy = bounds.top - gap - lh / 2;
+             else if (spaceBelow >= lh + gap) cy = bounds.bottom + gap + lh / 2;
+         }
      }
      
      x.save();

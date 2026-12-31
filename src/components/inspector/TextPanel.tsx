@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import ColorSwatches from './ColorField';
 import type { LogoPlacement, StudioAssets, StudioOptions, TextConfig } from '@/lib/types';
 
@@ -46,6 +46,7 @@ export default function TextPanel({
         e.target.value = '';
     };
     
+    const logoInputRef = useRef<HTMLInputElement>(null);
     const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -322,7 +323,7 @@ export default function TextPanel({
             <div className="group">
             <h2 className="group-title">Logo Upload</h2>
             <div className="field">
-            <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={handleLogoUpload}
+            <input ref={logoInputRef} id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={handleLogoUpload}
             />
             </div>
             {assets.logoImg && (
@@ -392,12 +393,15 @@ export default function TextPanel({
                                 </div>
                                 <div className="field">
                                 <button
-                                className="btn"
-                                type="button"
-                                style={{ width: '100%' }}
-                                onClick={() => onAssetsChange((p) => ({ ...p, logoImg: null }))}
+                                  className="btn"
+                                  type="button"
+                                  style={{ width: '100%' }}
+                                  onClick={() => {
+                                    onAssetsChange((p) => ({ ...p, logoImg: null }));
+                                    if (logoInputRef.current) logoInputRef.current.value = '';
+                                  }}
                                 >
-                                Remove logo
+                                  Remove logo
                                 </button>
                                 </div>
                                 </>
