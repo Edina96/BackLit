@@ -10,6 +10,7 @@ import './studioHeader.css';
 import './studioTheme.css';
 import { readShared, shareUrl } from './share';
 import PagePreview from './PagePreview';
+import { SCENE_SOURCE } from '@/lib/export/sceneSource';
 import type { InspectorTab, StudioAssets, StudioOptions, StyleName } from '@/lib/types';
 
 const freshOptions = (style?: StyleName): StudioOptions => {
@@ -145,6 +146,13 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  // Shader scenes need WebGL; say so instead of showing an empty preview
+  const [hasWebgl] = useState(() => !!document.createElement('canvas').getContext('webgl'));
+  const notice =
+    !hasWebgl && SCENE_SOURCE[options.style]?.includes('shade(')
+      ? 'This scene needs WebGL, which is off or unsupported in this browser. Try another scene or browser.'
+      : error;
 
   // Fit canvas to the stage wrapper whenever size or viewport changes
   useEffect(() => {
@@ -301,9 +309,9 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
                 <small> px</small>
               </span>
             </div>
-            {error && (
+            {notice && (
               <div className="stage-hud" role="alert" style={{ color: 'salmon' }}>
-                {error}
+                {notice}
               </div>
             )}
           </div>
