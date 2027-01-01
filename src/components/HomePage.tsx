@@ -5,6 +5,7 @@ import { STYLE_PRESETS, type StylePreset } from '../lib/presets';
 import { LABELS } from '../lib/constants';
 import './home.css';
 import './homeSearch.css';
+import Showcase from './Showcase';
 import Footer from './Footer';
 
 interface Props {
@@ -13,30 +14,35 @@ interface Props {
 
 // Glide to the scenes: starts gently, speeds up, then settles
 function glideTo(id: string) {
-    const target = document.getElementById(id);
-    if (!target) return;
-    const from = window.scrollY;
-    const distance = target.getBoundingClientRect().top;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.scrollTo(0, from + distance);
-        return;
-    }
-    let cancelled = false;
-    const cancel = () => {
-        cancelled = true;
-    };
-    // stop as soon as the visitor scrolls themselves
-    window.addEventListener('wheel', cancel, { once: true, passive: true });
-    window.addEventListener('touchstart', cancel, { once: true, passive: true });
-    const start = performance.now();
-    const step = (now: number) => {
-        if (cancelled) return;
-        const p = Math.min(1, (now - start) / 1100);
-        const eased = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
-        window.scrollTo(0, from + distance * eased);
-        if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const computedMarginTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+  const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - computedMarginTop);
+  const from = window.scrollY;
+  const distance = targetY - from;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.scrollTo(0, targetY);
+    return;
+  }
+
+  let cancelled = false;
+  const cancel = () => {
+    cancelled = true;
+  };
+  window.addEventListener('wheel', cancel, { once: true, passive: true });
+  window.addEventListener('touchstart', cancel, { once: true, passive: true });
+
+  const start = performance.now();
+  const step = (now: number) => {
+    if (cancelled) return;
+    const p = Math.min(1, (now - start) / 1100);
+    const eased = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+    window.scrollTo(0, from + distance * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 // A style can belong to more than one category
@@ -90,11 +96,13 @@ export function HomePage({ onOpenStyle }: Props) {
             Pick a preset, then tune light, motion, type, marks, and grain.
             </p>
             <div className="hero-actions">
-            <button type="button" className="cta" onClick={() => glideTo('scenes')}>
-            Explore scenes →
+            <button type="button" className="cta" onClick={() => glideTo('showcase')}>
+            Explore →
             </button>
             </div>
             </header>
+            
+            <Showcase onOpen={onOpenStyle} />
             
             <section className="gallery" id="scenes" aria-labelledby="scenes-title">
             <div className="gallery-head">
