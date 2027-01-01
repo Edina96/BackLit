@@ -6,7 +6,7 @@ import type { StudioOptions } from '../lib/types';
 import './pagePreview.css';
 import './showcase.css';
 
-const PICKS = ['LiquidMetal', 'SparkleWave', 'AzureFlow', 'Aurora', 'Stars', 'GlassOrb'];
+const PICKS = ['SparkleWave', 'AzureFlow', 'Aurora', 'Stars', 'GlassOrb', 'NavyWave'];
 const SLIDES = PICKS.map((name) => STYLE_PRESETS.find((p) => p.name === name)).filter(Boolean) as StylePreset[];
 const SECONDS = 6;
 
