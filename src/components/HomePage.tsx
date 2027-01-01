@@ -5,6 +5,7 @@ import { STYLE_PRESETS, type StylePreset } from '../lib/presets';
 import { LABELS } from '../lib/constants';
 import './home.css';
 import './homeSearch.css';
+import Footer from './Footer';
 
 interface Props {
     onOpenStyle: (preset: StylePreset) => void;
@@ -139,6 +140,7 @@ export function HomePage({ onOpenStyle }: Props) {
             }
             </section>
             </main>
+            <Footer />
             </div>
             );
 }
