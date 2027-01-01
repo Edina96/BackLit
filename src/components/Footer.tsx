@@ -17,7 +17,7 @@ export default function Footer() {
       </div>
       <footer className="site-footer">
         <div className="site-footer-row">
-          <p>© BackLit</p>
+          <p>Copyright © 2026-2027 BackLit</p>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>
