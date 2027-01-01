@@ -96,7 +96,13 @@ export default function CodePanel({ options, assets }: CodePanelProps) {
 
   // Keep hand edits: only regenerate while the code is untouched
   useEffect(() => {
-    if (!edited) setCode(generateCode(options, assets));
+      if (!edited) {
+        try {
+          setCode(generateCode(options, assets));
+        } catch (err) {
+          setCode(`// ${err instanceof Error ? err.message : 'Code could not be generated.'}`);
+        }
+      }
   }, [options, assets, edited]);
 
   const runCode = () => {
