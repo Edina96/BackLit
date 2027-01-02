@@ -11,6 +11,7 @@ import './showcaseControls.css';
 const PICKS = ['SparkleWave', 'AzureFlow', 'Aurora', 'Stars', 'GlassOrb', 'NavyWave'];
 const SLIDES = PICKS.map((name) => STYLE_PRESETS.find((p) => p.name === name)).filter(Boolean) as StylePreset[];
 const SECONDS = 6;
+const SLIDE_MS = 700;
 
 type Palette = [string, string, string, string];
 // The first swatch is the scene's own colors. The others are the studio's palettes,
@@ -39,6 +40,16 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
   const [picked, setPicked] = useState(false); // stops the slideshow once a color is chosen
   const startRef = useRef(0); // kept across color changes, so the motion doesn't jump
   const [paused, setPaused] = useState(false);
+  // while set, new colors are sliding in over the old ones
+  const slideRef = useRef<{ from: Palette; scene: string; start?: number } | null>(null);
+
+  const pickColors = (i: number) => {
+    if (i !== choice && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      slideRef.current = { from: PALETTES[choice].colors ?? originalColors(preset), scene: preset.name };
+    }
+    setChoice(i);
+    setPicked(true);
+  };
 
   // swipe left or right on the laptop to change scenes
   const swipeStart = useRef<[number, number] | null>(null);
@@ -99,6 +110,24 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
     const renderFrame = (now: number) => {
       const u = ((now - start) / ((options.loopSeconds || 12) * 1000)) % 1;
       paint(ctx, canvas.width, canvas.height, u, options);
+
+      // the old colors keep moving on the part the new ones haven't reached
+      const slide = slideRef.current;
+      if (!slide) return;
+      slide.start ??= now;
+      const p = Math.max(0, (now - slide.start) / SLIDE_MS);
+      if (p >= 1 || slide.scene !== preset.name) {
+        slideRef.current = null;
+        return;
+      }
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
+      const edge = canvas.width * eased;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(edge, 0, canvas.width - edge, canvas.height);
+      ctx.clip();
+      paint(ctx, canvas.width, canvas.height, u, { ...options, colors: slide.from });
+      ctx.restore();
     };
 
     // Always paint once immediately so it isn't blank before intersection
@@ -107,7 +136,7 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
     const draw = (now: number) => {
       if (!visible || still) return;
       raf = requestAnimationFrame(draw);
-      if (now - last < 30) return;
+      if (!slideRef.current && now - last < 30) return;
       last = now;
       renderFrame(now);
     };
@@ -185,10 +214,7 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
                 aria-label={`${palette.name} colors`}
                 aria-pressed={choice === i}
                 style={{ background: `conic-gradient(${one} 0 33%, ${two} 0 66%, ${three} 0)` }}
-                onClick={() => {
-                  setChoice(i);
-                  setPicked(true);
-                }}
+                onClick={() => pickColors(i)}
               />
             );
           })}
