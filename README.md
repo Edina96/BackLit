@@ -20,7 +20,7 @@ Interactive background and animated scene studio with a full-screen live canvas,
 Clone repository
 
 ```
-git clone https://github.com/Icegreeen/backseasy
+git clone https://github.com/Edina96/BackLit
 ```
 
 Install dependencies and run the development server
