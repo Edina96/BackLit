@@ -1,14 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import { createDefaultOptions, DEF, LABELS } from '../lib/constants';
+import { createDefaultOptions, DEF, LABELS, PAL } from '../lib/constants';
 import { paint } from '../lib/engine/paint';
 import { STYLE_PRESETS, type StylePreset } from '../lib/presets';
 import type { StudioOptions } from '../lib/types';
+import { shareUrl } from './share';
 import './pagePreview.css';
 import './showcase.css';
 
 const PICKS = ['SparkleWave', 'AzureFlow', 'Aurora', 'Stars', 'GlassOrb', 'NavyWave'];
 const SLIDES = PICKS.map((name) => STYLE_PRESETS.find((p) => p.name === name)).filter(Boolean) as StylePreset[];
 const SECONDS = 6;
+
+type Palette = [string, string, string, string];
+// The first swatch is the scene's own colors. The others are the studio's palettes,
+// so its Preset Palette dropdown shows the same name.
+const PALETTES: { name: string; colors: Palette | null }[] = [
+  { name: 'Original', colors: null },
+  ...['Sunset', 'Ocean'].filter((name) => PAL[name]).map((name) => ({ name, colors: [...PAL[name]] as Palette })),
+];
+
+const originalColors = (preset: StylePreset) => [...(DEF[preset.name] ?? preset.colors)] as Palette;
+
+const optionsFor = (preset: StylePreset, colors: Palette | null): StudioOptions => ({
+  ...createDefaultOptions(false),
+  style: preset.name,
+  colors: colors ?? originalColors(preset),
+});
 
 export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => void }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -17,6 +34,21 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
   const preset = SLIDES[index];
   const label = LABELS[preset.name] ?? preset.name;
   const [showCue, setShowCue] = useState(true);
+  const [choice, setChoice] = useState(0);
+  const [picked, setPicked] = useState(false); // stops the slideshow once a color is chosen
+  const startRef = useRef(0); // kept across color changes, so the motion doesn't jump
+
+  const open = () => {
+    const colors = PALETTES[choice].colors;
+    if (colors) {
+      // put the chosen colors in the address, where the studio reads them
+      const url = new URL(
+        shareUrl({ options: optionsFor(preset, colors), sizeValue: '1920x1080', customWidth: 1200, customHeight: 630 }),
+      );
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + url.hash);
+    }
+    onOpen(preset);
+  };
 
   // animate only while the section is on screen
   useEffect(() => {
@@ -38,13 +70,10 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
       canvas.height = targetH;
     }
 
-    const options: StudioOptions = {
-      ...createDefaultOptions(false),
-      style: preset.name,
-      colors: [...(DEF[preset.name] ?? preset.colors)] as StudioOptions['colors'],
-    };
+    const options = optionsFor(preset, PALETTES[choice].colors);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = performance.now();
+    startRef.current ||= performance.now();
+    const start = startRef.current;
     let raf = 0;
     let last = 0;
 
@@ -54,7 +83,7 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
     };
 
     // Always paint once immediately so it isn't blank before intersection
-    renderFrame(start);
+    renderFrame(performance.now());
 
     const draw = (now: number) => {
       if (!visible || still) return;
@@ -66,14 +95,21 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
 
     if (visible && !still) raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [preset, visible]);
+  }, [preset, visible, choice]);
 
   // move on by itself, unless the visitor prefers less motion
   useEffect(() => {
-    if (!visible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!visible || picked || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [index, visible]);
+  }, [index, visible, picked]);
+    
+    // start the slideshow again a while after the last color pick
+    useEffect(() => {
+      if (!picked) return;
+      const timer = setTimeout(() => setPicked(false), 12000);
+      return () => clearTimeout(timer);
+    }, [picked, choice]);
     
     useEffect(() => {
       const onScroll = () => {
@@ -89,28 +125,49 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
 
   return (
     <section id="showcase" className="showcase" aria-label="Live layout preview">
-      <button type="button" className="laptop" onClick={() => onOpen(preset)} aria-label={`Open ${label} in the studio`}>
-        <span className="laptop-lid">
-          <span className="laptop-screen">
-            <canvas ref={canvasRef} width={960} height={600} />
-            <span className="mock" aria-hidden="true">
-              <span className="mock-nav">
-                <b>BackLit</b>
-                <span>Home&emsp;Work&emsp;Contact</span>
-              </span>
-              <span className="mock-hero">
-                <span className="mock-title">Made with BackLit</span>
-                <span className="mock-text">Tune the palette, export, and drop it in.</span>
-                <span className="mock-buttons">
-                  <span>Get started</span>
-                  <span>Learn more</span>
+      <div className="showcase-stage">
+        <button type="button" className="laptop" onClick={open} aria-label={`Open ${label} in the studio`}>
+          <span className="laptop-lid">
+            <span className="laptop-screen">
+              <canvas ref={canvasRef} width={960} height={600} />
+              <span className="mock" aria-hidden="true">
+                <span className="mock-nav">
+                  <b>BackLit</b>
+                  <span>Home&emsp;Work&emsp;Contact</span>
+                </span>
+                <span className="mock-hero">
+                  <span className="mock-title">Made with BackLit</span>
+                  <span className="mock-text">Tune the palette, export, and drop it in.</span>
+                  <span className="mock-buttons">
+                    <span>Get started</span>
+                    <span>Learn more</span>
+                  </span>
                 </span>
               </span>
             </span>
           </span>
-        </span>
-        <span className="laptop-base" />
-      </button>
+          <span className="laptop-base" />
+        </button>
+        <div className="swatch-rail" role="group" aria-label="Color preset">
+          {PALETTES.map((palette, i) => {
+            const [, one, two, three] = palette.colors ?? originalColors(preset);
+            return (
+              <button
+                key={palette.name}
+                type="button"
+                title={palette.name}
+                aria-label={`${palette.name} colors`}
+                aria-pressed={choice === i}
+                style={{ background: `conic-gradient(${one} 0 33%, ${two} 0 66%, ${three} 0)` }}
+                onClick={() => {
+                  setChoice(i);
+                  setPicked(true);
+                }}
+              />
+            );
+          })}
+        </div>
+      </div>
       <h3>{label}</h3>
       <p>{preset.tagline}</p>
       <div className="showcase-dots">
@@ -124,7 +181,7 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
           />
         ))}
       </div>
-      <button type="button" className="showcase-open" onClick={() => onOpen(preset)}>
+      <button type="button" className="showcase-open" onClick={open}>
         Open in studio →
       </button>
           <button

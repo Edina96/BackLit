@@ -70,6 +70,22 @@
   opacity: 0;
   pointer-events: none;
 }
+/* color presets: to the right of the laptop */
+.showcase-stage { position: relative; width: min(100%, 640px); }
+.showcase-stage .laptop { width: 100%; }
+.swatch-rail { position: absolute; top: 50%; left: calc(100% + 18px); transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; }
+.swatch-rail button { width: 30px; height: 30px; padding: 0; border: 2px solid rgba(255, 255, 255, .35); border-radius: 50%; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.swatch-rail button:hover { transform: scale(1.12); }
+.swatch-rail button[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+/* the chosen swatch: bigger, with a white ring set apart from it and a tick */
+.swatch-rail button { position: relative; }
+.swatch-rail button:not([aria-pressed="true"]) { opacity: .6; }
+.swatch-rail button:not([aria-pressed="true"]):hover { opacity: 1; }
+.swatch-rail button[aria-pressed="true"] { transform: scale(1.2); border-color: rgba(0, 0, 0, .5); box-shadow: none; outline: 2px solid #fff; outline-offset: 4px; }
+/* no room beside the laptop: a row underneath */
+@media (max-width: 780px) {
+  .swatch-rail { position: static; transform: none; flex-direction: row; justify-content: center; margin-top: 16px; }
+}
 @media (max-width: 600px) {
     .showcase {
         min-height: auto;
