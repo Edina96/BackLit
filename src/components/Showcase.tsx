@@ -6,6 +6,7 @@ import type { StudioOptions } from '../lib/types';
 import { shareUrl } from './share';
 import './pagePreview.css';
 import './showcase.css';
+import './showcaseControls.css';
 
 const PICKS = ['SparkleWave', 'AzureFlow', 'Aurora', 'Stars', 'GlassOrb', 'NavyWave'];
 const SLIDES = PICKS.map((name) => STYLE_PRESETS.find((p) => p.name === name)).filter(Boolean) as StylePreset[];
@@ -37,6 +38,24 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
   const [choice, setChoice] = useState(0);
   const [picked, setPicked] = useState(false); // stops the slideshow once a color is chosen
   const startRef = useRef(0); // kept across color changes, so the motion doesn't jump
+  const [paused, setPaused] = useState(false);
+
+  // swipe left or right on the laptop to change scenes
+  const swipeStart = useRef<[number, number] | null>(null);
+  const swiped = useRef(false);
+  const onSwipeStart = (e: React.PointerEvent) => {
+    swipeStart.current = [e.clientX, e.clientY];
+    swiped.current = false;
+  };
+  const onSwipeEnd = (e: React.PointerEvent) => {
+    if (!swipeStart.current) return;
+    const dx = e.clientX - swipeStart.current[0];
+    const dy = e.clientY - swipeStart.current[1];
+    swipeStart.current = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    swiped.current = true;
+    setIndex((i) => (i + (dx < 0 ? 1 : SLIDES.length - 1)) % SLIDES.length);
+  };
 
   const open = () => {
     const colors = PALETTES[choice].colors;
@@ -99,17 +118,17 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
 
   // move on by itself, unless the visitor prefers less motion
   useEffect(() => {
-    if (!visible || picked || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!visible || picked || paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [index, visible, picked]);
-    
-    // start the slideshow again a while after the last color pick
-    useEffect(() => {
-      if (!picked) return;
-      const timer = setTimeout(() => setPicked(false), 12000);
-      return () => clearTimeout(timer);
-    }, [picked, choice]);
+  }, [index, visible, picked, paused]);
+
+  // start the slideshow again a while after the last color pick
+  useEffect(() => {
+    if (!picked) return;
+    const timer = setTimeout(() => setPicked(false), 12000);
+    return () => clearTimeout(timer);
+  }, [picked, choice]);
     
     useEffect(() => {
       const onScroll = () => {
@@ -126,7 +145,14 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
   return (
     <section id="showcase" className="showcase" aria-label="Live layout preview">
       <div className="showcase-stage">
-        <button type="button" className="laptop" onClick={open} aria-label={`Open ${label} in the studio`}>
+        <button type="button" className="laptop"
+          onPointerDown={onSwipeStart}
+          onPointerUp={onSwipeEnd}
+          onClick={() => {
+            // a swipe shouldn't also open the studio
+            if (!swiped.current) open();
+            swiped.current = false;
+          }} aria-label={`Open ${label} in the studio`}>
           <span className="laptop-lid">
             <span className="laptop-screen">
               <canvas ref={canvasRef} width={960} height={600} />
@@ -170,17 +196,31 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
       </div>
       <h3>{label}</h3>
       <p>{preset.tagline}</p>
-      <div className="showcase-dots">
-        {SLIDES.map((s, i) => (
-          <button
-            key={s.name}
-            type="button"
-            aria-label={`Show ${LABELS[s.name] ?? s.name}`}
-            aria-current={i === index}
-            onClick={() => setIndex(i)}
-          />
-        ))}
-      </div>
+          <div className="showcase-dots">
+                  {SLIDES.map((s, i) => (
+                    <button
+                      key={s.name}
+                      type="button"
+                      aria-label={`Show ${LABELS[s.name] ?? s.name}`}
+                      aria-current={i === index}
+                      onClick={() => setIndex(i)}
+                    />
+                  ))}
+                  <button
+                    type="button"
+                    className="showcase-pause"
+                    aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+                    title={paused ? 'Play slideshow' : 'Pause slideshow'}
+                    onClick={() => {
+                      setPaused((p) => !p);
+                      setPicked(false);
+                    }}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path d={paused ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z'} />
+                    </svg>
+                  </button>
+                </div>
       <button type="button" className="showcase-open" onClick={open}>
         Open in studio →
       </button>
