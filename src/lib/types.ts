@@ -1,31 +1,31 @@
 export type StyleName =
-  | 'Aurora'
-  | 'Cybercore'
-  | 'Y2K'
-  | 'Renaissance'
-  | 'SunsetClouds'
-  | 'DiamondClouds'
-  | 'NavyWave'
-  | 'DitherPlanet'
-  | 'LightRays'
-  | 'GlassOrb'
-  | 'Waves'
-  | 'PixelArt'
-  | 'Stars'
-  | 'Rain'
-  | 'Beams'
-  | 'Silk'
-  | 'Painterly'
-  | 'Orbits'
-  | 'Globe'
-  | 'Glass'
-  | 'Torch'
-  | 'LiquidMetal'
-  | 'GlitchArt'
-  | 'SparkleWave'
-  | 'SpectrumRibbon'
-  | 'AzureFlow'
-  | 'DotGrid';
+    | 'Aurora'
+    | 'Cybercore'
+    | 'Y2K'
+    | 'Renaissance'
+    | 'SunsetClouds'
+    | 'DiamondClouds'
+    | 'NavyWave'
+    | 'DitherPlanet'
+    | 'LightRays'
+    | 'GlassOrb'
+    | 'Waves'
+    | 'PixelArt'
+    | 'Stars'
+    | 'Rain'
+    | 'Beams'
+    | 'Silk'
+    | 'Painterly'
+    | 'Orbits'
+    | 'Globe'
+    | 'Glass'
+    | 'Torch'
+    | 'LiquidMetal'
+    | 'GlitchArt'
+    | 'SparkleWave'
+    | 'SpectrumRibbon'
+    | 'AzureFlow'
+    | 'DotGrid';
 
 export type MotionMode = 'flow' | 'reverse' | 'breathe';
 export type TorchSource = 'cursor' | 'left' | 'right' | 'top';
@@ -87,12 +87,12 @@ export interface StudioAssets {
 }
 
 export type StyleRenderer = (
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  t: number,
-  colors: [string, string, string, string],
-  density: number,
-  rand: () => number,
-  opts: StudioOptions,
+    ctx: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+    t: number,
+    colors: [string, string, string, string],
+    density: number,
+    rand: () => number,
+    opts: StudioOptions,
 ) => void;

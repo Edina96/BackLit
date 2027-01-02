@@ -62,8 +62,8 @@ export function paint(
   if (opts.text && opts.style !== 'Torch') {
     drawText(ctx, w, h, opts.text);
   }
-    const logoImg = assets?.logoImg ?? null;
-      if (opts.text && logoImg) {
-        drawLogo(ctx, w, h, opts.text, logoImg, assets?.logoState ?? DEFAULT_LOGO);
-      }
+  const logoImg = assets?.logoImg ?? null;
+  if (opts.text && logoImg) {
+    drawLogo(ctx, w, h, opts.text, logoImg, assets?.logoState ?? DEFAULT_LOGO);
+  }
 }

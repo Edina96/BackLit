@@ -129,18 +129,18 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
     const timer = setTimeout(() => setPicked(false), 12000);
     return () => clearTimeout(timer);
   }, [picked, choice]);
-    
-    useEffect(() => {
-      const onScroll = () => {
-        const scenes = document.getElementById('scenes');
-        if (!scenes) return;
-        // fade out once the top of the library is close to entering the viewport
-        setShowCue(scenes.getBoundingClientRect().top > window.innerHeight * 0.92);
-      };
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scenes = document.getElementById('scenes');
+      if (!scenes) return;
+      // fade out once the top of the library is close to entering the viewport
+      setShowCue(scenes.getBoundingClientRect().top > window.innerHeight * 0.92);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <section id="showcase" className="showcase" aria-label="Live layout preview">
@@ -196,41 +196,41 @@ export default function Showcase({ onOpen }: { onOpen: (preset: StylePreset) => 
       </div>
       <h3>{label}</h3>
       <p>{preset.tagline}</p>
-          <div className="showcase-dots">
-                  {SLIDES.map((s, i) => (
-                    <button
-                      key={s.name}
-                      type="button"
-                      aria-label={`Show ${LABELS[s.name] ?? s.name}`}
-                      aria-current={i === index}
-                      onClick={() => setIndex(i)}
-                    />
-                  ))}
-                  <button
-                    type="button"
-                    className="showcase-pause"
-                    aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-                    title={paused ? 'Play slideshow' : 'Pause slideshow'}
-                    onClick={() => {
-                      setPaused((p) => !p);
-                      setPicked(false);
-                    }}
-                  >
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                      <path d={paused ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z'} />
-                    </svg>
-                  </button>
-                </div>
+      <div className="showcase-dots">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.name}
+            type="button"
+            aria-label={`Show ${LABELS[s.name] ?? s.name}`}
+            aria-current={i === index}
+            onClick={() => setIndex(i)}
+          />
+        ))}
+        <button
+          type="button"
+          className="showcase-pause"
+          aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+          title={paused ? 'Play slideshow' : 'Pause slideshow'}
+          onClick={() => {
+            setPaused((p) => !p);
+            setPicked(false);
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z'} />
+          </svg>
+        </button>
+      </div>
       <button type="button" className="showcase-open" onClick={open}>
         Open in studio →
       </button>
-          <button
-            type="button"
-            className={`showcase-cue${showCue ? '' : ' is-hidden'}`}
-            onClick={() => document.getElementById('scenes')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Scroll to see more
-          </button>
+      <button
+        type="button"
+        className={`showcase-cue${showCue ? '' : ' is-hidden'}`}
+        onClick={() => document.getElementById('scenes')?.scrollIntoView({ behavior: 'smooth' })}
+      >
+        Scroll to see more
+      </button>
     </section>
   );
 }

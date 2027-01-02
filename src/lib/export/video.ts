@@ -22,8 +22,8 @@ async function recordFallback({
   const mimeType =
     typeof MediaRecorder !== 'undefined'
       ? ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) =>
-          MediaRecorder.isTypeSupported(t),
-        )
+        MediaRecorder.isTypeSupported(t),
+      )
       : undefined;
 
   const canvas = document.createElement('canvas');

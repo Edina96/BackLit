@@ -95,8 +95,8 @@ export function generateCode(options: StudioOptions, assets: StudioAssets): stri
 
   const parts = [
     '// Settings: change these first\nconst CONFIG = ' +
-      JSON.stringify(cfg, null, 2).replace(/</g, '\\u003c') +
-      ';',
+    JSON.stringify(cfg, null, 2).replace(/</g, '\\u003c') +
+    ';',
     '// Scene\nconst STYLES = {\n' + scene + '\n};',
     '// Engine',
   ];

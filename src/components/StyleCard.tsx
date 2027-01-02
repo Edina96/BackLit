@@ -80,11 +80,11 @@ export function StyleCard({ preset, onSelect }: Props) {
           <p className="muted">{preset.tagline}</p>
         </div>
         <div className="card-side">
-        <div className="dots">
-          {colors.map((hex, i) => (
-            <span key={i} className="dot" style={{ backgroundColor: hex }} />
-          ))}
-        </div>
+          <div className="dots">
+            {colors.map((hex, i) => (
+              <span key={i} className="dot" style={{ backgroundColor: hex }} />
+            ))}
+          </div>
           <span className="card-try">Try it →</span>
         </div>
       </div>

@@ -1,6 +1,31 @@
 /* let the page scroll up and down, while left and right swipes change the scene */
-.showcase .laptop { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.showcase-dots { align-items: center; }
-.showcase-dots button.showcase-pause { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 6px; padding: 0; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; background: rgba(8, 10, 18, .55); color: #fff; }
-.showcase-dots button.showcase-pause::after { display: none; }
-.showcase-dots button.showcase-pause:hover { border-color: #fff; }
+.showcase .laptop {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.showcase-dots {
+    align-items: center;
+}
+
+.showcase-dots button.showcase-pause {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 6px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    background: rgba(8, 10, 18, .55);
+    color: #fff;
+}
+
+.showcase-dots button.showcase-pause::after {
+    display: none;
+}
+
+.showcase-dots button.showcase-pause:hover {
+    border-color: #fff;
+}

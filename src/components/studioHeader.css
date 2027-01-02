@@ -1,51 +1,248 @@
-.app .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.app .back-btn { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--field); color: var(--ink); transition: background .15s, border-color .15s, color .15s; }
-.app .back-btn:hover { background: var(--act); border-color: var(--act); color: #fff; }
-.app .path { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; font-size: 14px; }
-.app .path button { padding: 5px 10px; border: 0; border-radius: 8px; background: none; color: var(--mute); font-weight: 600; }
-.app .path button:hover, .app .path button[aria-expanded="true"] { background: var(--field); color: var(--ink); }
-.app .path span { color: var(--strong); }
-.app .path strong { overflow: hidden; text-overflow: ellipsis; padding: 0 6px; font-weight: 800; }
-.app .ratios { align-items: center; }
-.app .size-readout { margin-left: 6px; padding: 0 10px; border-left: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.app .size-readout small { color: var(--mute); }
+.app .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app .back-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--field);
+  color: var(--ink);
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.app .back-btn:hover {
+  background: var(--act);
+  border-color: var(--act);
+  color: #fff;
+}
+
+.app .path {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.app .path button {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.app .path button:hover,
+.app .path button[aria-expanded="true"] {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.app .path span {
+  color: var(--strong);
+}
+
+.app .path strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  font-weight: 800;
+}
+
+.app .ratios {
+  align-items: center;
+}
+
+.app .size-readout {
+  margin-left: 6px;
+  padding: 0 10px;
+  border-left: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.app .size-readout small {
+  color: var(--mute);
+}
 
 /* four preview tools in one group, Share on its own */
-.app .top-actions { align-items: center; gap: 12px; }
-.app .tool-group { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
-.app .tool-group button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 32px; padding: 0 10px; font-size: 12.5px; font-weight: 600; border: 0; border-radius: 99px; background: none; color: var(--soft); }
-.app .tool-group button:hover:not(:disabled) { background: var(--field); color: var(--ink); }
-.app .tool-group button:disabled { opacity: .35; cursor: default; }
-.app .top-actions .share-btn, .app .top-actions .share-btn:hover { border-radius: 99px; padding: 0 20px; background: var(--act); border-color: var(--act); color: #fff; }
-.app .top-actions .share-btn:hover { background: var(--hover); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app .top-actions {
+  align-items: center;
+  gap: 12px;
+}
+
+.app .tool-group {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+.app .tool-group button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--soft);
+}
+
+.app .tool-group button:hover:not(:disabled) {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.app .tool-group button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.app .top-actions .share-btn,
+.app .top-actions .share-btn:hover {
+  border-radius: 99px;
+  padding: 0 20px;
+  background: var(--act);
+  border-color: var(--act);
+  color: #fff;
+}
+
+.app .top-actions .share-btn:hover {
+  background: var(--hover);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* narrow windows, tablets and phones */
 @media (max-width: 860px) {
-  .app header { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
-  .app .brand { flex: 1 1 auto; }
+  .app header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .app .brand {
+    flex: 1 1 auto;
+  }
+
   /* the page itself doesn't scroll: header and preview stay put, only the controls scroll */
-  .app { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
-  .app .workspace { display: flex; flex-direction: column; min-height: 0; }
-  .app .stage-col { order: 1; flex: none; background: var(--stage); border-bottom: 1px solid var(--line); }
-  .app .dock { order: 2; flex: none; }
-  .app .insp-slot { order: 3; flex: 1; min-height: 0; }
-  .app aside { min-height: 0; border-top: 0; }
-  .app .panels { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app .workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .app .stage-col {
+    order: 1;
+    flex: none;
+    background: var(--stage);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .app .dock {
+    order: 2;
+    flex: none;
+  }
+
+  .app .insp-slot {
+    order: 3;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .app aside {
+    min-height: 0;
+    border-top: 0;
+  }
+
+  .app .panels {
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
   /* just tall enough for the preview, so there is little empty space around it */
-  .app .stage-wrap { height: clamp(220px, 58vw + 34px, 40vh); height: clamp(220px, 58vw + 34px, 40svh); min-height: 0; padding: 44px 14px 8px; }
-  .app .ratios { top: 8px; right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .app .stage-wrap {
+    height: clamp(220px, 58vw + 34px, 40vh);
+    height: clamp(220px, 58vw + 34px, 40svh);
+    min-height: 0;
+    padding: 44px 14px 8px;
+  }
+
+  .app .ratios {
+    top: 8px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
 }
+
 @media (max-width: 600px) {
-  .app .top-actions { width: 100%; justify-content: flex-end; gap: 8px; }
+  .app .top-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
 }
+
 /* very narrow phones */
 @media (max-width: 359px) {
-  .app .size-readout { display: none; }
-  .app .tool-group button { padding: 0 7px; }
+  .app .size-readout {
+    display: none;
+  }
+
+  .app .tool-group button {
+    padding: 0 7px;
+  }
 }
+
 /* phones held sideways: too short to pin everything, so let the page scroll */
 @media (max-width: 960px) and (max-height: 480px) {
-  .app { height: auto; overflow: visible; }
-  .app .panels { overflow: visible; }
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+
+  .app .panels {
+    overflow: visible;
+  }
 }
