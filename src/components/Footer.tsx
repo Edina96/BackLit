@@ -1,6 +1,6 @@
 import './footer.css';
 
-const GITHUB_URL = 'https://edina96.github.io/BackLit';
+const GITHUB_URL = 'https://github.com/edina96/BackLit';
 
 export default function Footer() {
   const toTop = () => {
