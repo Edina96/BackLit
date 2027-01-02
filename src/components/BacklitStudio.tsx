@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Inspector from '@/components/inspector/Inspector';
 import { createDefaultOptions, DEF, DEFAULT_LOGO, LABELS } from '@/lib/constants';
-import { useCanvasLoop } from '@/hooks/useCanvasLoop';
+import { useCanvasLoop, type ColorSlide } from '@/hooks/useCanvasLoop';
 import { paint } from '@/lib/engine/paint';
 import './Studio.css';
 import './studioHeader.css';
@@ -74,11 +74,25 @@ export default function BacklitStudio({ initialStyle, onBack }: BacklitStudioPro
 
   const ptrRef = useRef<[number, number] | null>(null);
 
-  const tRef = useCanvasLoop({ canvasRef, options, assets, playing: !options.still, onError: setError, ptrRef });
+  const slideRef = useRef<ColorSlide | null>(null);
+
+  const tRef = useCanvasLoop({
+    canvasRef,
+    options,
+    assets,
+    playing: !options.still,
+    onError: setError,
+    ptrRef,
+    slideRef,
+  });
 
   // Freezing keeps the frame that is on screen; unfreezing carries on from it
   const changeOptions = (patch: Partial<StudioOptions>) => {
     const t = tRef.current;
+    // a palette changes several colors at once; editing one swatch doesn't slide
+    if (patch.colors && patch.colors.filter((c, i) => c !== options.colors[i]).length > 1) {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) slideRef.current = { from: options.colors };
+    }
     setOptions((p) => {
       const next = { ...p, ...patch };
       if (patch.still === undefined || patch.still === p.still) return next;
